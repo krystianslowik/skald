@@ -22,7 +22,7 @@ jobs:
         working-directory: agent
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: agent/go.mod
           cache-dependency-path: agent/go.sum
@@ -73,7 +73,7 @@ jobs:
         working-directory: icons
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.14"
       # The same pinned set as the image, without fmod_toolkit (see requirements.txt).
@@ -88,7 +88,7 @@ jobs:
         working-directory: terrain
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-dotnet@v6.0.0
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
       # Bound to the game by reflection: builds against BepInEx and Unity
@@ -109,7 +109,7 @@ jobs:
         working-directory: bridge
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-dotnet@v6.0.0
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
       - run: dotnet test tests
