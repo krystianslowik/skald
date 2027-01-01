@@ -23,7 +23,7 @@ COPY web/ ./
 COPY server/src /src/server/src
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.3-alpine AS server-build
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0-alpine AS server-build
 ARG TARGETARCH
 # The release (2026.10.0), compiled into the binary; local builds report "dev".
 ARG VERSION=dev
@@ -41,7 +41,7 @@ RUN case "$TARGETARCH" in \
  && bun build --compile --minify --target="$target" --define "process.env.SKALD_VERSION=\"$VERSION\"" --define 'process.env.SKALD_NO_MOCK="1"' src/server.ts --outfile /out/skald-web
 
 # The same Alpine release as the oven/bun image above, for the same musl.
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache libstdc++ libgcc \
  && addgroup -g 65532 -S nonroot && adduser -u 65532 -S nonroot -G nonroot \
  && mkdir -p /data && chown nonroot:nonroot /data
